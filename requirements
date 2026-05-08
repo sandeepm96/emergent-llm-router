@@ -1,0 +1,46 @@
+request routing loging to llm -> claude , gpt
+
+claude - primary - X consecutive request failure then route 95% to gpt and 5 % to claude
+gpt - secondary - Y consecutive failure then route 90% as error and 5% to gpt and 5% to claude
+
+
+claude_failed_counter
+gpt_failed_counter
+
+request_performer(request, processor) -> true/false
+   success = random > 0.5
+   if success:
+   update_request_failed_counters(success, processor)
+
+
+route_requests(X, Y):
+    claude_down = claude_failed_counter >= X
+    gpt_down = gpt_failed_counter >= Y
+
+    if claude down 
+     random_x - 0,1
+     if random < 0.05
+      process using claude
+     else
+      if gpt down 
+       return error if random > 0.1
+       else 
+       process using gpt
+    else
+     process using claude
+    
+    processor = claude,gpt
+    return processor
+    
+update_request_failed_counters(status, processor)
+   if status is success:
+    then reset failed counter for the processor
+
+main()
+   request = [], X = 32, Y = 213
+   for each request 
+    processor = route_requests(x, y)
+    reutnr error if processor is null
+    request_performer(request_item, processor)
+
+   
